@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovatsion menejment — Elektron darslik</title>
+<meta name="description" content="Innovatsion menejment fani boʻyicha interaktiv elektron darslik. N.M. Rasulov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+<button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Menyuni ochish">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar" aria-label="Mundarija">
+    <div class="sidebar-head">
+      <div class="brand">
+        <span class="brand-mark">IM</span>
+        <div class="brand-text">
+          <strong>Innovatsion menejment</strong>
+          <span>Elektron darslik</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Darslik boʻyicha qidirish…" autocomplete="off">
+    </div>
+    <div id="searchResults" class="search-results"></div>
+
+    <div class="sidebar-scroll">
+      <ol class="toc" id="tocList"></ol>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="tool-btn" id="themeToggle" title="Rejimni almashtirish">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M5 5l1.4 1.4M17.6 17.6L19 19M3 12h2M19 12h2M5 19l1.4-1.4M17.6 6.4L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+        <span id="themeLabel">Tungi rejim</span>
+      </button>
+      <div class="font-controls">
+        <span>Shrift</span>
+        <button id="fontDown" aria-label="Shriftni kichraytirish">A−</button>
+        <button id="fontUp" aria-label="Shriftni kattalashtirish">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <!-- COVER -->
+    <section class="page cover-page" id="page-cover" data-page="cover">
+      <div class="cover-inner">
+        <div class="cover-eyebrow">Toshkent davlat iqtisodiyot universiteti</div>
+        <h1 class="cover-title">Innovatsion<br>menejment</h1>
+        <p class="cover-subtitle">Kredit-modul tizimi boʻyicha oʻquv adabiyoti — interaktiv elektron nashr</p>
+
+        <div class="cover-dial-wrap">
+          <svg id="coverDial" viewBox="0 0 360 360" class="cover-dial"></svg>
+          <div class="cover-dial-center">
+            <span class="dial-num" id="dialProgressNum">0%</span>
+            <span class="dial-label">oʻzlashtirildi</span>
+          </div>
+        </div>
+
+        <div class="cover-meta">
+          <div><strong>Muallif</strong><span>N.M. Rasulov</span></div>
+          <div><strong>Boblar</strong><span>15 bob</span></div>
+          <div><strong>Nashr</strong><span>2025, Toshkent</span></div>
+        </div>
+
+        <div class="cover-actions">
+          <button class="btn btn-primary" id="startBtn">Oʻqishni boshlash</button>
+          <button class="btn btn-ghost" id="resumeBtn" hidden>Davom ettirish</button>
+        </div>
+
+        <p class="cover-note">Har bir bob: nazariy matn · asosiy atamalar · muhokama savollari · adabiyotlar roʻyxati.</p>
+      </div>
+    </section>
+
+    <!-- CONTENT ROOT: rendered dynamically -->
+    <article class="page content-page" id="page-content" data-page="content" hidden>
+      <nav class="breadcrumb" id="breadcrumb"></nav>
+      <div id="contentBody" class="content-body"></div>
+      <div class="page-nav">
+        <button class="page-nav-btn" id="prevBtn"><span class="pn-arrow">←</span><span class="pn-text"><small>Oldingi</small><strong id="prevLabel"></strong></span></button>
+        <button class="page-nav-btn pn-next" id="nextBtn"><span class="pn-text pn-text-right"><small>Keyingi</small><strong id="nextLabel"></strong></span><span class="pn-arrow">→</span></button>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Yuqoriga">↑</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
